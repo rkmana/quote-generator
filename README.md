@@ -2,6 +2,8 @@
 
 An editorial-style quote generator with 28 original lines across five categories: Perspective, Calm, Focus, Courage, and Creativity. The collection is bundled with the app, so a network request never stands between you and a quote.
 
+**[Open the live demo](https://rkmana.github.io/quote-generator/)**
+
 ## What you can do
 
 - Filter by category and shuffle without seeing the same quote twice in a row.
