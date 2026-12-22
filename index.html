@@ -1,35 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quote Generator</title>
-    <link rel="icon" type="image/png" href="https://www.google.com/s2/u/0/favicons?domain=rahul.design">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small collection of words worth keeping. Find a quote, save it, or share it.">
+<meta name="theme-color" content="#f1e8d7"><title>Small Hours · Quote Generator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23212924'/%3E%3Ctext x='9' y='57' font-size='64' fill='%23ffa778' font-family='Georgia'%3E%E2%80%9C%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
 </head>
 <body>
-    <div class="quote-container" id="quote-container">
-        <!-- Quote -->
-        <div class="quote-text">
-            <i class="fas fa-quote-left"></i>
-            <span id="quote"></span>
-        </div>
-        <!-- Author -->
-        <div class="quote-author">
-            <span id="author"></span>
-        </div>
-        <!-- Buttons -->
-        <div class="button-container">
-            <button class="twitter-button" id="twitter" title="Tweet This!">
-                <i class="fab fa-twitter"></i>
-            </button>
-            <button id="new-quote">New Quote</button>
-        </div>
-    </div>
-    <!-- Loader -->
-    <div class="loader" id="loader"></div>
-    <!-- Script -->
-    <script src="script.js"></script>
-</body>
-</html>
+<header class="mast"><a class="brand" href="./"><span class="emblem" aria-hidden="true">“</span><span>Small Hours<small>A QUOTE GENERATOR</small></span></a><button id="collection" class="collection" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg> Saved <span id="saved-count">0</span></button></header>
+<main>
+<section class="intro" aria-labelledby="intro-title"><div><p class="eyebrow"><i></i> AN EDITORIAL QUOTE COLLECTION</p><h1 id="intro-title">Words to <em>keep.</em></h1></div><p class="intro-copy">A line for the way you’re feeling.<br> Keep what stays with you.</p></section>
+<div id="filters" class="filters" role="group" aria-label="Quote category"></div>
+<section class="quote-card" aria-label="Current quote">
+ <div class="quote-main"><div class="card-meta"><span id="quote-category">Perspective</span><span id="quote-number">No. 01 / 28</span></div><figure id="quote-figure" class="quote-figure" aria-live="polite" aria-atomic="true"><span class="quotation" aria-hidden="true">“</span><blockquote id="quote">A different view begins the moment you stop insisting on the old one.</blockquote><figcaption id="author">From the Small Hours collection</figcaption></figure></div>
+ <div class="card-art" aria-hidden="true">
+  <svg viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><pattern id="texture" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h.6v.6H0zM3 2h.55v.55H3z" fill="#3b271e" opacity=".24"/></pattern><linearGradient id="sunset" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe2ad"/><stop offset="1" stop-color="#f99e62"/></linearGradient></defs><rect width="340" height="400" fill="#f39865"/><circle cx="190" cy="176" r="78" fill="url(#sunset)"/><g fill="none" stroke="#fff0c7" opacity=".45"><circle cx="190" cy="176" r="99"/><circle cx="190" cy="176" r="117" stroke-dasharray="2 5"/><path d="M17 176h306M190 57v237"/></g><path d="M0 264q60-39 113-10t99-23 128-22v191H0Z" fill="#9b5345"/><path d="M0 290q76-64 164-30 77 28 176-12v152H0Z" fill="#512f34"/><path d="M0 316q68-34 139-4t201-23v111H0Z" fill="#28352f"/><path d="M0 332q68-39 153-6t187-33M0 353q59-36 138-7t202-23M0 373q67-34 161-7t179-19" fill="none" stroke="#e89971" opacity=".32"/><rect width="340" height="400" fill="url(#texture)"/></svg>
+  <span class="art-top">SMALL HOURS FIELD NOTES</span><span class="art-bottom">A MOMENT TO PAUSE</span>
+ </div>
+</section>
+<div class="controls"><div class="secondary"><button id="copy" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copy</button><button id="save" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg> <span>Save</span></button><a id="share" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M6 11H4v9h16v-9h-2"/></svg> Share <span class="sr-only">on X (new tab)</span></a></div>
+<button id="new-quote" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4"/></svg> New quote</button></div>
+<p id="notice" class="notice" role="status"></p><noscript><p>Enable JavaScript to browse the full collection.</p></noscript>
+</main>
+<footer><span>SMALL HOURS <b>·</b> WORDS TO KEEP</span><span>No account. Favorites stay in this browser.</span></footer>
+<dialog id="saved-dialog" aria-labelledby="saved-title"><div class="dialog-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2 id="saved-title">Saved quotes</h2></div><form method="dialog"><button type="submit" aria-label="Close saved quotes">×</button></form></div><div id="saved-list"></div></dialog>
+<dialog id="copy-dialog" aria-labelledby="copy-title"><div class="dialog-head"><h2 id="copy-title">Copy this quote</h2><form method="dialog"><button type="submit" aria-label="Close copy dialog">×</button></form></div><p>Automatic copying isn’t available in this browser. Select and copy the text below.</p><textarea id="copy-text" rows="5" readonly aria-label="Quote to copy"></textarea></dialog>
+</body></html>
